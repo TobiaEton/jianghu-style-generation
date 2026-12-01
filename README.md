@@ -6,7 +6,7 @@
 
 ## 怎么用
 
-需要一个能调用图像生成工具的 Codex 环境。把这个仓库下载或克隆到本地，将仓库目录命名为 `jianghu-style-generation`，放进项目的 `.agents/skills/`，或放进个人的 `~/.agents/skills/`。保留目录里的 `SKILL.md`、`agents/` 和 `examples/`。使用方法见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+需要一个能调用图像生成工具的 Codex 环境。把这个仓库下载或克隆到本地，将仓库目录命名为 `jianghu-style-generation`，放进项目的 `.agents/skills/`，或放进个人的 `~/.agents/skills/`。保留目录里的 `SKILL.md`、`agents/` 和示例图片。使用方法见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 在 Codex 里选中「江湖体生成」，或者在请求中写 `$jianghu-style-generation`，然后把要写的文字发过去。
 
@@ -28,14 +28,14 @@
 
 | 横排 | 竖排 |
 | --- | --- |
-| <img src="examples/zhen-kong-miao-you-horizontal.png" alt="真空妙有，黑墨横排" width="640"> | <img src="examples/zhen-kong-miao-you-vertical.png" alt="真空妙有，黑墨竖排" width="205"> |
+| <img src="zhen-kong-miao-you-horizontal.png" alt="真空妙有，黑墨横排" width="640"> | <img src="zhen-kong-miao-you-vertical.png" alt="真空妙有，黑墨竖排" width="205"> |
 
 ### 厚德载物 · 横排
 
-![厚德载物，黑墨横排](examples/hou-de-zai-wu.png)
+![厚德载物，黑墨横排](hou-de-zai-wu.png)
 
 ### 天道酬勤 · 横排
 
-![天道酬勤，黑墨横排](examples/tian-dao-chou-qin.png)
+![天道酬勤，黑墨横排](tian-dao-chou-qin.png)
 
 完整生成规则见 [SKILL.md](SKILL.md)。
