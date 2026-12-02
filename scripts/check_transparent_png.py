@@ -13,18 +13,15 @@ def main() -> int:
     try:
         from PIL import Image
     except ImportError:
-        parser.exit(2, "Pillow is required for this optional check.
-")
+        parser.exit(2, "Pillow is required for this optional check.\n")
 
     try:
         with Image.open(args.image) as image:
             if image.format != "PNG":
-                parser.exit(1, f"{args.image}: expected a PNG.
-")
+                parser.exit(1, f"{args.image}: expected a PNG.\n")
             alpha = image.convert("RGBA").getchannel("A")
     except OSError as error:
-        parser.exit(1, f"{args.image}: {error}
-")
+        parser.exit(1, f"{args.image}: {error}\n")
 
     width, height = alpha.size
     counts = alpha.histogram()
@@ -37,8 +34,7 @@ def main() -> int:
     print(f"{args.image.name}: {width} × {height}")
     print(f"Transparent: {transparent}; translucent: {translucent}; opaque: {opaque}")
     if transparent == 0 or translucent + opaque == 0 or not clear_corners:
-        parser.exit(1, "Expected visible ink, fully transparent pixels, and four clear corners.
-")
+        parser.exit(1, "Expected visible ink, fully transparent pixels, and four clear corners.\n")
     print("Alpha check passed. Inspect the image on light and dark backgrounds.")
     return 0
 
