@@ -1,41 +1,51 @@
-# 江湖体生成
+# 江湖体生成 v2.0
 
-给我几个字，把它们写成一张江湖体毛笔字图。可以用来做标题、封面或单独的书法图，支持横排和竖排。
+**给我几个字，我用江湖体写给你。** 一句指令就能写出一张毛笔字图。做海报时可以只取透明字稿，做专辑时可以要一整张封面，也可以把正文、题跋和印章排到一张宣纸上。
 
-这套规则从我自己的毛笔手书和几张风格参考里磨出来。同一个字里，能认出这个字的那部分可以写得规矩一些，另一部分就放开连写。钩往哪里走、哪里该压实、哪里该露白，都跟着这个字的笔路来。横竖排也会各自安排字的大小、间距和留白。
+这套笔法从我自己的手书里磨出来。一个字里，有的偏旁写得规矩，有的笔画连成一势。重笔在哪儿停，钩往哪边走，飞白从哪儿露出来，都随这个字的笔路来。
 
-## 怎么用
+## 这次更新了什么
 
-需要一个能调用图像生成工具的 Codex 环境。把这个仓库下载或克隆到本地，将仓库目录命名为 `jianghu-style-generation`，放进项目的 `.agents/skills/`，或放进个人的 `~/.agents/skills/`。保留目录里的 `SKILL.md`、`agents/` 和示例图片。使用方法见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
-
-在 Codex 里选中「江湖体生成」，或者在请求中写 `$jianghu-style-generation`，然后把要写的文字发过去。
-
-```text
-用 $jianghu-style-generation 写「厚德载物」，横排，白底黑墨。
-```
-
-```text
-用 $jianghu-style-generation 写「真空妙有」，出一张从上到下的竖排和一张从左到右的横排。
-```
-
-也可以只给文字，由技能按字势选布局。想要更厚重一点、更草一点，或想用自己的手书作参考，在同一条请求里说明即可。出图后会按原文字序和简繁逐字核对。
-
-## 效果示例
-
-以下图片是用这套规则生成的效果图。
-
-### 真空妙有 · 横排与竖排
-
-| 横排 | 竖排 |
+| 功能 | 你可以直接说 |
 | --- | --- |
-| <img src="zhen-kong-miao-you-horizontal.png" alt="真空妙有，黑墨横排" width="640"> | <img src="zhen-kong-miao-you-vertical.png" alt="真空妙有，黑墨竖排" width="205"> |
+| **透明字稿**。交付带真实 Alpha 的 PNG，字边和飞白都能透出底色。 | 横写「松风」，黑字透明底。 |
+| **风格可调**。草化、墨色、笔触粗细和飞白可单独控制。 | 飞白再多一点，字形和粗细照旧。 |
+| **封面设计**。按专辑、电影、游戏或品牌场景安排标题和画面。 | 做《山河回声》方形专辑封面。 |
+| **完整书法作品**。可安排宣纸质感、正文、题跋、落款和印章。 | 竖写「澄怀」，题跋「山水入心」，落款「冬日」，印文「山」。 |
 
-### 厚德载物 · 横排
+## 实际效果
 
-![厚德载物，黑墨横排](hou-de-zai-wu.png)
+### 松风 · 同一组字，两种飞白
 
-### 天道酬勤 · 横排
+左边飞白 `20`，右边飞白 `80`。看「木」的横笔和「风」的转折，右图的快笔露出了更多底色。两份透明字稿均通过 Alpha 检查。
 
-![天道酬勤，黑墨横排](tian-dao-chou-qin.png)
+![松风飞白对照，左飞白 20，右飞白 80](pine-wind-comparison.jpg)
 
-完整生成规则见 [SKILL.md](SKILL.md)。
+[透明 PNG · 飞白 20](pine-wind-low.png) · [透明 PNG · 飞白 80](pine-wind-high.png)
+
+### 山河回声 · 专辑封面
+
+米白字落在青黑水面上，缩小成专辑缩略图也能读出四个字。
+
+<img src="echoes-of-mountains-cover.jpg" alt="山河回声方形专辑封面" width="480">
+
+### 澄怀 · 宣纸上的一幅字
+
+正文「澄怀」，题跋「山水入心」，落款「冬日」，钤一方「山」字红印。
+
+<img src="clear-mind-artwork.jpg" alt="带题跋、落款与红印的澄怀书法作品" width="350">
+
+## 安装和调用
+
+1. 在仓库首页通过 **Code → Download ZIP** 下载并解压，或克隆仓库。将文件夹命名为 `jianghu-style-generation`，保留整个目录。
+2. 把它放在 Codex 项目的 `.agents/skills/` 或个人的 `~/.agents/skills/`。用「江湖体生成」或 `$jianghu-style-generation` 调用。需要一个能生成图像的环境。 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+
+```text
+用 $jianghu-style-generation 横写「松风」，黑墨透明 PNG，飞白 20。
+用 $jianghu-style-generation 做《山河回声》方形专辑封面，青黑山河、晨雾、米白标题。
+用 $jianghu-style-generation 竖写「澄怀」，宣纸，题跋「山水入心」，落款「冬日」，印文「山」。
+```
+
+只发文字时，默认出一张白底黑墨字图。可以用自然语言调风格，也可以用 `0–100` 表示相对强度。默认草化 `60`、墨色 `72`、笔触 `58`、飞白 `45`。 [风格参数表](references/style-controls.md)
+
+以上示例由 Codex 的内置图像生成工具制作。换到其他环境时，可以先试一张透明底字稿，确认图像工具支持 Alpha。 [完整技能规则](SKILL.md) · [透明 PNG 检查脚本](scripts/check_transparent_png.py)
